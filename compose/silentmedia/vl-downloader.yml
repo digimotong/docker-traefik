@@ -1,0 +1,33 @@
+services:
+  # VL Downloader - Vimm's Lair Downloader
+  vl-downloader:
+    container_name: vl-downloader
+    # image: raiper34/vl-downloader:latest # Official image
+    image: local/vl-downloader-curl:latest # Add curl to official image
+    build:
+      dockerfile: $DOCKERDIR/custom/Dockerfile-vl-downloader
+      pull: true
+    pull_policy: build
+    network_mode: "service:gluetun-slskd"
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+    profiles: ["all", "apps", "downloads"]
+    # ports:
+      # - "3000:3000" # Exposed via gluetun
+    volumes:
+      - $DOWNLOADSDIR/vl-downloader:/vl-downloader/backend/downloads
+    environment:
+      PUID: $PUID
+      PGID: $PGID
+    healthcheck: # https://github.com/qdm12/gluetun/issues/641#issuecomment-933856220
+      test: ["CMD", "curl", "-f", "http://localhost:9999"]
+      interval: 1m
+      timeout: 10s
+      retries: 1
+    labels:
+      # Enable WUD
+      - "wud.watch=true"
+      - "wud.tag.include=^latest$$"
+      # Enable DeUnhealth
+      - "deunhealth.restart.on.unhealthy=true"

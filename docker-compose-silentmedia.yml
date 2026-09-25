@@ -84,6 +84,7 @@ include:
   - compose/$HOSTNAME/qbittorrent.yml
   - compose/$HOSTNAME/slskd.yml
   - compose/$HOSTNAME/tidarr.yml
+  - compose/$HOSTNAME/vl-downloader.yml
   - compose/$HOSTNAME/ytdl-material.yml
   # FILES
   # - compose/$HOSTNAME/docker-ripper.yml

@@ -1,0 +1,2 @@
+FROM raiper34/vl-downloader:latest
+RUN apk update && apk add curl

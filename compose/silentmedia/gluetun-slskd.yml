@@ -17,6 +17,7 @@ services:
       # - "5030:5030" # Deemix
       # - "5030:5030" # slskd
       # - "8484:8484" # Tidarr
+      # - "3000:3000" # VL Downloader
       # - "8998:17442" # YoutubeDL-Material
       # - 8888:8888/tcp # HTTP proxy
       # - 8388:8388/tcp # Shadowsocks
@@ -69,6 +70,15 @@ services:
         # HTTP Services
       - "traefik.http.routers.tidarr-rtr.service=tidarr-svc"
       - "traefik.http.services.tidarr-svc.loadbalancer.server.port=8484"
+      ## VL Downloader labels
+        # HTTP Routers
+      - "traefik.http.routers.vl-downloader-rtr.entrypoints=websecure"
+      - "traefik.http.routers.vl-downloader-rtr.rule=Host(`vl-downloader.$DOMAINNAME`)"
+        # Middlewares
+      - "traefik.http.routers.vl-downloader-rtr.middlewares=chain-authelia@file"
+        # HTTP Services
+      - "traefik.http.routers.vl-downloader-rtr.service=vl-downloader-svc"
+      - "traefik.http.services.vl-downloader-svc.loadbalancer.server.port=3000"
       ## YoutubeDL-Material labels
         # HTTP Routers
       - "traefik.http.routers.ytdl-material-rtr.entrypoints=websecure"
