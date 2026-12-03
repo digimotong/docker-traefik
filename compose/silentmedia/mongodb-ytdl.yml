@@ -2,12 +2,7 @@ services:
   # MongoDB - NoSQL Database for YoutubeDL-Material
   mongodb-ytdl:
     container_name: mongodb-ytdl
-    # image: mongo:4.4 # Official image
-    image: local/mongodb-ytdl:latest # Add curl to official image
-    build:
-      dockerfile: $DOCKERDIR/custom/Dockerfile-mongodb-ytdl
-      pull: true
-    pull_policy: build
+    image: mongo:4.4
     logging:
       driver: "none"
     network_mode: "service:gluetun-slskd"
