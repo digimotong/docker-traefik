@@ -22,8 +22,6 @@ services:
       TZ: $TZ
       MAM_ID: $MAM_ID
     healthcheck:
-      # :9999 is gluetun's health server (shared netns), not this container's —
-      # it could never fail. mamapi exposes no port, so check the process.
       test: ["CMD-SHELL", "pgrep -f mamapi > /dev/null || exit 1"]
       interval: 1m
       timeout: 10s
