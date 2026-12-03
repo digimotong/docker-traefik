@@ -15,6 +15,9 @@ services:
       - no-new-privileges:true
     restart: unless-stopped
     profiles: ["all", "dbs"]
+    depends_on:
+      gluetun-slskd:
+        condition: service_healthy
     volumes:
       - $DOCKERDIR/appdata/mongodb-ytdl/config:/data/configdb
       - $DOCKERDIR/appdata/mongodb-ytdl/db:/data/db
