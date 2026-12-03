@@ -34,8 +34,9 @@ services:
       # https://github.com/qdm12/gluetun/issues/2154
       DNS_UPSTREAM_RESOLVER_TYPE: dot
       DNS_UPSTREAM_RESOLVERS: cloudflare,quad9
-      HEALTH_TARGET_ADDRESS: cloudflare.com:80
+      HEALTH_TARGET_ADDRESS: cloudflare.com:443,github.com:443
       HEALTH_VPN_DURATION_INITIAL: 120s
+      HEALTH_VPN_DURATION_ADDITION: 60s
       WIREGUARD_PERSISTENT_KEEPALIVE_INTERVAL: 25s
     labels:
       - "traefik.enable=true"
