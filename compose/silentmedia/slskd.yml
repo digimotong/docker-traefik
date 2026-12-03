@@ -2,12 +2,7 @@ services:
   # slskd - Client-Server Application for Soulseek
   slskd:
     container_name: slskd
-    # image: slskd/slskd:latest # Official image
-    image: local/slskd-curl:latest # Add curl to official image
-    build:
-      dockerfile: $DOCKERDIR/custom/Dockerfile-slskd
-      pull: true
-    pull_policy: build
+    image: slskd/slskd:latest
     network_mode: "service:gluetun-slskd"
     security_opt:
       - no-new-privileges:true
@@ -38,11 +33,6 @@ services:
       SLSKD_VPN_PORT_FORWARDING: true
       SLSKD_VPN_GLUETUN_URL: http://127.0.0.1:8000
       SLSKD_VPN_GLUETUN_API_KEY: $GLUETUN_SLSKD_API_KEY
-    healthcheck:
-      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:5030/ || exit 1"]
-      interval: 1m
-      timeout: 10s
-      retries: 1
     labels:
       # # Enable WUD
       # - "wud.watch=true"
