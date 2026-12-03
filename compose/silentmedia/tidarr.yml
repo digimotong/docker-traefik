@@ -26,8 +26,6 @@ services:
       ADMIN_PASSWORD: $TIDARR_ADMIN_PASSWORD
       LOCK_QUALITY: true
     healthcheck:
-      # :9999 is gluetun's health server (shared netns), not this container's —
-      # it could never fail. Probe tidarr's own WebUI instead.
       test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:8484/ || exit 1"]
       interval: 1m
       timeout: 10s
