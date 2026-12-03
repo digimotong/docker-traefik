@@ -2,12 +2,7 @@ services:
   # MongoDB - NoSQL Database for YoutubeDL-Material
   mongodb-ytdl:
     container_name: mongodb-ytdl
-    # image: mongo:4.4 # Official image
-    image: local/mongodb-ytdl:latest # Add curl to official image
-    build:
-      dockerfile: $DOCKERDIR/custom/Dockerfile-mongodb-ytdl
-      pull: true
-    pull_policy: build
+    image: mongo:4.4
     logging:
       driver: "none"
     network_mode: "service:gluetun-slskd"
@@ -15,14 +10,17 @@ services:
       - no-new-privileges:true
     restart: unless-stopped
     profiles: ["all", "dbs"]
+    depends_on:
+      gluetun-slskd:
+        condition: service_started
     volumes:
       - $DOCKERDIR/appdata/mongodb-ytdl/config:/data/configdb
       - $DOCKERDIR/appdata/mongodb-ytdl/db:/data/db
-    healthcheck: # https://github.com/qdm12/gluetun/issues/641#issuecomment-933856220
-      test: ["CMD", "curl", "-f", "http://localhost:9999"]
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/127.0.0.1/27017' || exit 1"]
       interval: 1m
       timeout: 10s
-      retries: 1
+      retries: 3
     labels:
       # # Enable WUD
       # - "wud.watch=true"

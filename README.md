@@ -11,7 +11,6 @@ Originally based on the [Docker-Traefik](https://github.com/SimpleHomelab/Docker
   it declares no services of its own.
 - `compose/silentmedia/` holds one compose file per app.
 - `compose/archives/` holds retired app files, kept for reference only.
-- `custom/Dockerfile-*` holds the build files for the few apps built from source.
 - `.env` and `secrets/` are gitignored; `.env.example` and `secrets_example/` are
   the tracked templates. `.env` holds the host paths (`DOCKERDIR`, `APPDATADIR`,
   `MEDIADIR`, ...), the domain settings, and one key or password per app.

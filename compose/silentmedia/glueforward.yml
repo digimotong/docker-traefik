@@ -2,17 +2,15 @@ services:
   # glueforward - Updates qBittorrent's listening port to Gluetun's forwarded port
   glueforward:
     container_name: glueforward
-    # image: ghcr.io/geoffreycoulaud/glueforward:latest # Official image
-    image: local/glueforward-curl:latest # Add curl to official image
-    build:
-      dockerfile: $DOCKERDIR/custom/Dockerfile-glueforward
-      pull: true
-    pull_policy: build
+    image: ghcr.io/geoffreycoulaud/glueforward:latest
     network_mode: "service:gluetun-qbittorrent"
     security_opt:
       - no-new-privileges:true
     restart: unless-stopped
     profiles: ["all", "apps", "downloads", "vpn"]
+    depends_on:
+      gluetun-qbittorrent:
+        condition: service_started
     environment:
       SERVICE_TYPE: 'qbittorrent'
       GLUETUN_URL: 'http://localhost:8000'
@@ -21,11 +19,7 @@ services:
       QBITTORRENT_USERNAME: $QBITTORRENT_USERNAME
       QBITTORRENT_PASSWORD: $QBITTORRENT_PASSWORD
       SUCCESS_INTERVAL: 60
-    healthcheck: # https://github.com/qdm12/gluetun/issues/641#issuecomment-933856220
-      test: ["CMD", "curl", "-f", "http://localhost:9999"]
-      interval: 1m
-      timeout: 10s
-      retries: 1
+      ERROR_INTERVAL: 30
     labels:
       # # Enable WUD
       # - "wud.watch=true"

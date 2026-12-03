@@ -2,27 +2,25 @@ services:
   # mamapi - Updates MyAnonamouse's dynamic seedbox IP
   mamapi:
     container_name: mamapi
-    # image: elforkhead/mamapi:latest # Official image
-    image: local/mamapi-curl:latest # Add curl to official image
-    build:
-      dockerfile: $DOCKERDIR/custom/Dockerfile-mamapi
-      pull: true
-    pull_policy: build
+    image: elforkhead/mamapi:latest
     network_mode: "service:gluetun-qbittorrent"
     security_opt:
       - no-new-privileges:true
     restart: unless-stopped
     profiles: ["all", "apps", "downloads", "vpn"]
+    depends_on:
+      gluetun-qbittorrent:
+        condition: service_started
     volumes:
       - $DOCKERDIR/appdata/mamapi:/data
     environment:
       TZ: $TZ
       MAM_ID: $MAM_ID
-    healthcheck: # https://github.com/qdm12/gluetun/issues/641#issuecomment-933856220
-      test: ["CMD", "curl", "-f", "http://localhost:9999"]
+    healthcheck:
+      test: ["CMD-SHELL", "pgrep -f mamapi > /dev/null || exit 1"]
       interval: 1m
       timeout: 10s
-      retries: 1
+      retries: 3
     labels:
       # # Enable WUD
       # - "wud.watch=true"

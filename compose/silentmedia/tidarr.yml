@@ -8,6 +8,9 @@ services:
       - no-new-privileges:true
     restart: unless-stopped
     profiles: ["all", "apps", "downloads"]
+    depends_on:
+      gluetun-slskd:
+        condition: service_started
     # ports:
       # - "8484:8484" # Exposed via gluetun
     volumes:
@@ -22,11 +25,6 @@ services:
       UMASK_SET: 0022
       ADMIN_PASSWORD: $TIDARR_ADMIN_PASSWORD
       LOCK_QUALITY: true
-    healthcheck: # https://github.com/qdm12/gluetun/issues/641#issuecomment-933856220
-      test: ["CMD", "curl", "-f", "http://localhost:9999"]
-      interval: 1m
-      timeout: 10s
-      retries: 1
     labels:
       # Enable WUD
       - "wud.watch=true"

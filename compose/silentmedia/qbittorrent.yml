@@ -9,6 +9,9 @@ services:
       - no-new-privileges:true
     restart: unless-stopped
     profiles: ["all", "apps", "downloads"]
+    depends_on:
+      gluetun-qbittorrent:
+        condition: service_started
     # ports:
     #   - "8081:8080" # Exposed via gluetun
     volumes:
@@ -19,11 +22,11 @@ services:
       PUID: $PUID
       PGID: $PGID
       UMASK_SET: 002
-    healthcheck: # https://github.com/qdm12/gluetun/issues/641#issuecomment-933856220
-      test: ["CMD", "curl", "-f", "http://localhost:9999"]
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:8080/ || exit 1"]
       interval: 1m
       timeout: 10s
-      retries: 1
+      retries: 3
     labels: # Traefik labels added via gluetun
       # Enable WUD
       - "wud.watch=true"

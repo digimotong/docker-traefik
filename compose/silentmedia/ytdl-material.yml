@@ -25,11 +25,11 @@ services:
       ytdl_mongodb_connection_string: 'mongodb://localhost:27017'
       ytdl_use_local_db: 'false'
       write_ytdl_config: 'true'
-    healthcheck: # https://github.com/qdm12/gluetun/issues/641#issuecomment-933856220
-      test: ["CMD", "curl", "-f", "http://localhost:9999"]
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:17442/ || exit 1"]
       interval: 1m
       timeout: 10s
-      retries: 1
+      retries: 3
     labels:
       # Enable WUD
       - "wud.watch=true"

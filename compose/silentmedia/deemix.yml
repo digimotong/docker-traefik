@@ -2,17 +2,15 @@ services:
   # Deemix - Deezer Music Downloader
   deemix:
     container_name: deemix
-    # image: ghcr.io/bambanah/deemix:latest # Official image
-    image: local/deemix-curl:latest # Add curl to official image
-    build:
-      dockerfile: $DOCKERDIR/custom/Dockerfile-deemix
-      pull: true
-    pull_policy: build
+    image: ghcr.io/bambanah/deemix:latest
     network_mode: "service:gluetun-slskd"
     security_opt:
       - no-new-privileges:true
     restart: unless-stopped
     profiles: ["all", "apps", "downloads"]
+    depends_on:
+      gluetun-slskd:
+        condition: service_started
     # ports:
       # - "6595:6595" # Exposed via gluetun
     volumes:
@@ -25,11 +23,11 @@ services:
       PGID: $PGID
       UMASK_SET: 0022
       DEEMIX_MUSIC_DIR: /mediaserver/downloads/deemix
-    healthcheck: # https://github.com/qdm12/gluetun/issues/641#issuecomment-933856220
-      test: ["CMD", "curl", "-f", "http://localhost:9999"]
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:6595/ || exit 1"]
       interval: 1m
       timeout: 10s
-      retries: 1
+      retries: 3
     labels:
       # # Enable WUD
       # - "wud.watch=true"
