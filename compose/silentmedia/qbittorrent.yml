@@ -22,11 +22,13 @@ services:
       PUID: $PUID
       PGID: $PGID
       UMASK_SET: 002
-    healthcheck: # https://github.com/qdm12/gluetun/issues/641#issuecomment-933856220
-      test: ["CMD", "curl", "-f", "http://localhost:9999"]
+    healthcheck:
+      # :9999 is gluetun's health server (shared netns), so it never reflects
+      # qBittorrent itself. Probe qBittorrent's own WebUI instead.
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:8080/ || exit 1"]
       interval: 1m
       timeout: 10s
-      retries: 1
+      retries: 3
     labels: # Traefik labels added via gluetun
       # Enable WUD
       - "wud.watch=true"
