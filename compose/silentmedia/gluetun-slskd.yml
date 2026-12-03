@@ -25,7 +25,7 @@ services:
       - $DOCKERDIR/appdata/gluetun-slskd:/gluetun
     environment:
       TZ: $TZ
-      UPDATER_PERIOD: 2h
+      UPDATER_PERIOD: 0
       # Wireguard
       VPN_SERVICE_PROVIDER: protonvpn
       VPN_TYPE: wireguard
