@@ -15,7 +15,7 @@ services:
     profiles: ["all", "apps", "downloads"]
     depends_on:
       gluetun-slskd:
-        condition: service_healthy
+        condition: service_started
     # ports:
       # - "5030:5030" # Exposed via gluetun
     volumes:
