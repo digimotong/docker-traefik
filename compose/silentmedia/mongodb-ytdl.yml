@@ -17,7 +17,7 @@ services:
     profiles: ["all", "dbs"]
     depends_on:
       gluetun-slskd:
-        condition: service_healthy
+        condition: service_started
     volumes:
       - $DOCKERDIR/appdata/mongodb-ytdl/config:/data/configdb
       - $DOCKERDIR/appdata/mongodb-ytdl/db:/data/db
