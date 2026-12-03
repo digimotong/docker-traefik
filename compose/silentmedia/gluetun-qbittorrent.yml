@@ -32,8 +32,8 @@ services:
       VPN_PORT_FORWARDING: on
       PORT_FORWARD_ONLY: on
       # https://github.com/qdm12/gluetun/issues/2154
-      DNS_ADDRESS: 9.9.9.9
-      DOT: off
+      DNS_UPSTREAM_RESOLVER_TYPE: dot
+      DNS_UPSTREAM_RESOLVERS: cloudflare,quad9
       HEALTH_TARGET_ADDRESS: cloudflare.com:80
       HEALTH_VPN_DURATION_INITIAL: 120s
       WIREGUARD_PERSISTENT_KEEPALIVE_INTERVAL: 25s
