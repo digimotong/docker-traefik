@@ -38,8 +38,10 @@ services:
       SLSKD_VPN_PORT_FORWARDING: true
       SLSKD_VPN_GLUETUN_URL: http://127.0.0.1:8000
       SLSKD_VPN_GLUETUN_API_KEY: $GLUETUN_SLSKD_API_KEY
-    healthcheck: # https://github.com/qdm12/gluetun/issues/641#issuecomment-933856220
-      test: ["CMD", "curl", "-f", "http://localhost:9999"]
+    healthcheck:
+      # :9999 is gluetun's health server (shared netns), not this container's —
+      # it could never fail. Probe slskd's own WebUI instead.
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:5030/ || exit 1"]
       interval: 1m
       timeout: 10s
       retries: 1
