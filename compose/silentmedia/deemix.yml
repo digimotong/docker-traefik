@@ -24,10 +24,10 @@ services:
       UMASK_SET: 0022
       DEEMIX_MUSIC_DIR: /mediaserver/downloads/deemix
     healthcheck:
-      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:6595/ || exit 1"]
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:6595/ || exit 1"]
       interval: 1m
       timeout: 10s
-      retries: 1
+      retries: 3
     labels:
       # # Enable WUD
       # - "wud.watch=true"
