@@ -23,7 +23,6 @@ services:
       QBITTORRENT_URL: 'http://localhost:8080'
       QBITTORRENT_USERNAME: $QBITTORRENT_USERNAME
       QBITTORRENT_PASSWORD: $QBITTORRENT_PASSWORD
-      # Poll fast enough to catch a rotated port.
       SUCCESS_INTERVAL: 60
       ERROR_INTERVAL: 30
     healthcheck:
