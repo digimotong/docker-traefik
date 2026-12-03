@@ -15,7 +15,7 @@ services:
     profiles: ["all", "apps", "downloads", "vpn"]
     depends_on:
       gluetun-qbittorrent:
-        condition: service_healthy
+        condition: service_started
     environment:
       SERVICE_TYPE: 'qbittorrent'
       GLUETUN_URL: 'http://localhost:8000'
