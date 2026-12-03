@@ -15,7 +15,7 @@ services:
     profiles: ["all", "apps", "downloads", "vpn"]
     depends_on:
       gluetun-qbittorrent:
-        condition: service_healthy
+        condition: service_started
     volumes:
       - $DOCKERDIR/appdata/mamapi:/data
     environment:
