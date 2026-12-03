@@ -26,8 +26,6 @@ services:
       ytdl_use_local_db: 'false'
       write_ytdl_config: 'true'
     healthcheck:
-      # :9999 is gluetun's health server (shared netns), not this container's —
-      # it could never fail. Probe ytdl-material's own WebUI instead.
       test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:17442/ || exit 1"]
       interval: 1m
       timeout: 10s
