@@ -13,6 +13,9 @@ services:
       - no-new-privileges:true
     restart: unless-stopped
     profiles: ["all", "apps", "downloads"]
+    depends_on:
+      gluetun-slskd:
+        condition: service_healthy
     # ports:
       # - "5030:5030" # Exposed via gluetun
     volumes:
