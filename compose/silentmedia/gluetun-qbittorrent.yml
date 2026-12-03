@@ -22,7 +22,7 @@ services:
       - $DOCKERDIR/appdata/gluetun-qbittorrent:/gluetun
     environment:
       TZ: $TZ
-      UPDATER_PERIOD: 2h
+      UPDATER_PERIOD: 0
       # Wireguard
       VPN_SERVICE_PROVIDER: protonvpn
       VPN_TYPE: wireguard
