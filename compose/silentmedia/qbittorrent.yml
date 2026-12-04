@@ -9,6 +9,7 @@ services:
       - no-new-privileges:true
     restart: unless-stopped
     profiles: ["all", "apps", "downloads"]
+    stop_grace_period: 1m
     depends_on:
       gluetun-qbittorrent:
         condition: service_started
@@ -27,6 +28,11 @@ services:
       interval: 1m
       timeout: 10s
       retries: 3
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
     labels: # Traefik labels added via gluetun
       # Enable WUD
       - "wud.watch=true"
