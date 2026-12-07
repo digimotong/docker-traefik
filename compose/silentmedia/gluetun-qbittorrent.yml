@@ -23,7 +23,7 @@ services:
       - $DOCKERDIR/appdata/gluetun-qbittorrent:/gluetun
     environment:
       TZ: $TZ
-      UPDATER_PERIOD: 0
+      UPDATER_PERIOD: 24h
       # Wireguard
       VPN_SERVICE_PROVIDER: protonvpn
       VPN_TYPE: wireguard
@@ -33,8 +33,6 @@ services:
       VPN_PORT_FORWARDING: on
       VPN_PORT_FORWARDING_STATUS_FILE: /gluetun/forwarded_port
       PORT_FORWARD_ONLY: on
-      VPN_PORT_FORWARDING_DOWN_COMMAND: >-
-        /bin/sh -c 'wget -O- -nv --post-data "json={\"listen_port\":0,\"current_network_interface\":\"lo\"}" http://127.0.0.1:8080/api/v2/app/setPreferences'
       VPN_PORT_FORWARDING_UP_COMMAND: >-
         /bin/sh -c 'wget -O- -nv --post-data "json={\"listen_port\":{{PORT}},\"current_network_interface\":\"{{VPN_INTERFACE}}\",\"random_port\":false,\"upnp\":false}" http://127.0.0.1:8080/api/v2/app/setPreferences'
       # https://github.com/qdm12/gluetun/issues/2154
