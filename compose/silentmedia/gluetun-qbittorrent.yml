@@ -13,6 +13,7 @@ services:
       - /dev/net/tun
     restart: unless-stopped
     profiles: ["all", "apps", "downloads", "vpn"]
+    stop_grace_period: 1m
     ports:
       - "8081:8080" # qBittorrent
     #   - 8888:8888/tcp # HTTP proxy
@@ -22,7 +23,7 @@ services:
       - $DOCKERDIR/appdata/gluetun-qbittorrent:/gluetun
     environment:
       TZ: $TZ
-      UPDATER_PERIOD: 0
+      UPDATER_PERIOD: 24h
       # Wireguard
       VPN_SERVICE_PROVIDER: protonvpn
       VPN_TYPE: wireguard
@@ -32,12 +33,12 @@ services:
       VPN_PORT_FORWARDING: on
       VPN_PORT_FORWARDING_STATUS_FILE: /gluetun/forwarded_port
       PORT_FORWARD_ONLY: on
+      VPN_PORT_FORWARDING_UP_COMMAND: >-
+        /bin/sh -c 'sleep 3; wget -O- -nv --post-data "json={\"listen_port\":{{PORT}},\"current_network_interface\":\"{{VPN_INTERFACE}}\",\"random_port\":false,\"upnp\":false}" http://127.0.0.1:8080/api/v2/app/setPreferences'
       # https://github.com/qdm12/gluetun/issues/2154
-      DNS_UPSTREAM_RESOLVER_TYPE: dot
+      DNS_UPSTREAM_RESOLVER_TYPE: doh
       DNS_UPSTREAM_RESOLVERS: cloudflare,quad9
-      HEALTH_TARGET_ADDRESS: cloudflare.com:443,github.com:443
-      HEALTH_VPN_DURATION_INITIAL: 120s
-      HEALTH_VPN_DURATION_ADDITION: 60s
+      HEALTH_TARGET_ADDRESSES: cloudflare.com:443,github.com:443
       WIREGUARD_PERSISTENT_KEEPALIVE_INTERVAL: 25s
     labels:
       - "traefik.enable=true"
