@@ -36,7 +36,7 @@ services:
       VPN_PORT_FORWARDING_STATUS_FILE: /gluetun/forwarded_port
       PORT_FORWARD_ONLY: on
       # https://github.com/qdm12/gluetun/issues/2154
-      DNS_UPSTREAM_RESOLVER_TYPE: dot
+      DNS_UPSTREAM_RESOLVER_TYPE: doh
       DNS_UPSTREAM_RESOLVERS: cloudflare,quad9
       HEALTH_TARGET_ADDRESSES: cloudflare.com:443,github.com:443
       WIREGUARD_PERSISTENT_KEEPALIVE_INTERVAL: 25s
