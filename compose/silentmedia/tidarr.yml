@@ -25,6 +25,16 @@ services:
       UMASK_SET: 0022
       ADMIN_PASSWORD: $TIDARR_ADMIN_PASSWORD
       LOCK_QUALITY: true
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - |
+          curl -s -o /dev/null --max-time 5 http://127.0.0.1:8484/ &&
+          awk '$2=="00000000"{f=1} END{exit(f?0:1)}' /proc/net/route
+      interval: 1m
+      timeout: 10s
+      retries: 5
+      start_period: 5m
     labels:
       # Enable WUD
       - "wud.watch=true"

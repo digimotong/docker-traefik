@@ -33,6 +33,16 @@ services:
       SLSKD_VPN_PORT_FORWARDING: true
       SLSKD_VPN_GLUETUN_URL: http://127.0.0.1:8000
       SLSKD_VPN_GLUETUN_API_KEY: $GLUETUN_SLSKD_API_KEY
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - |
+          wget -q -O - http://localhost:5030/health >/dev/null &&
+          awk '$2=="00000000"{f=1} END{exit(f?0:1)}' /proc/net/route
+      interval: 1m
+      timeout: 10s
+      retries: 5
+      start_period: 60m
     labels:
       # # Enable WUD
       # - "wud.watch=true"
