@@ -26,7 +26,11 @@ services:
       ytdl_use_local_db: 'false'
       write_ytdl_config: 'true'
     healthcheck:
-      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:17442/ || exit 1"]
+      test:
+        - CMD-SHELL
+        - |
+          curl -fsS http://127.0.0.1:17442/ &&
+          awk '$2=="00000000"{f=1} END{exit(f?0:1)}' /proc/net/route
       interval: 1m
       timeout: 10s
       retries: 3

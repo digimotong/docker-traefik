@@ -88,3 +88,5 @@ services:
       - "wud.watch=true"
       - "wud.tag.include=^latest$$"
       - "wud.trigger.exclude=docker.autoupdate"
+      # Enable DeUnhealth
+      - "deunhealth.restart.on.unhealthy=true"

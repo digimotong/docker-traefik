@@ -24,7 +24,11 @@ services:
       UMASK_SET: 0022
       DEEMIX_MUSIC_DIR: /mediaserver/downloads/deemix
     healthcheck:
-      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:6595/ || exit 1"]
+      test:
+        - CMD-SHELL
+        - |
+          wget -q -O /dev/null http://127.0.0.1:6595/ &&
+          awk '$2=="00000000"{f=1} END{exit(f?0:1)}' /proc/net/route
       interval: 1m
       timeout: 10s
       retries: 3
