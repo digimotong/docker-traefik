@@ -46,7 +46,7 @@ services:
       interval: 1m
       timeout: 10s
       retries: 10
-      start_period: 30m
+      start_period: 15m
     labels:
       - "traefik.enable=true"
       ## qBittorrent labels

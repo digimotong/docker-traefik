@@ -40,9 +40,9 @@ services:
           wget -q -O - http://localhost:5030/health >/dev/null &&
           awk '$2=="00000000"{f=1} END{exit(f?0:1)}' /proc/net/route
       interval: 1m
-      timeout: 10s
+      timeout: 15s
       retries: 5
-      start_period: 60m
+      start_period: 5m
     labels:
       # # Enable WUD
       # - "wud.watch=true"

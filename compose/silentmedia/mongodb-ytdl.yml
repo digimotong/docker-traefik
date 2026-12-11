@@ -23,8 +23,9 @@ services:
           bash -c 'exec 3<>/dev/tcp/127.0.0.1/27017' &&
           awk '$2=="00000000"{f=1} END{exit(f?0:1)}' /proc/net/route
       interval: 1m
-      timeout: 10s
-      retries: 3
+      timeout: 15s
+      retries: 5
+      start_period: 5m
     labels:
       # # Enable WUD
       # - "wud.watch=true"
