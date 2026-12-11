@@ -38,14 +38,15 @@ services:
       # https://github.com/qdm12/gluetun/issues/2154
       DNS_UPSTREAM_RESOLVER_TYPE: doh
       DNS_UPSTREAM_RESOLVERS: cloudflare,quad9
-      HEALTH_TARGET_ADDRESSES: cloudflare.com:443,github.com:443
+      HEALTH_TARGET_ADDRESSES: 1.1.1.1:443,8.8.8.8:443
+      HEALTH_ICMP_TARGET_IPS: 1.1.1.1,8.8.8.8
       WIREGUARD_PERSISTENT_KEEPALIVE_INTERVAL: 25s
     healthcheck:
       test: ["CMD-SHELL", "/gluetun-entrypoint healthcheck && [ -s /gluetun/forwarded_port ]"]
       interval: 1m
       timeout: 10s
       retries: 10
-      start_period: 30m
+      start_period: 15m
     labels:
       - "traefik.enable=true"
       ## qBittorrent labels
