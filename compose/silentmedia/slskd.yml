@@ -37,7 +37,7 @@ services:
       test:
         - CMD-SHELL
         - |
-          wget -q -O - http://localhost:5030/health >/dev/null &&
+          wget -q -O - http://127.0.0.1:5030/health >/dev/null &&
           awk '$2=="00000000"{f=1} END{exit(f?0:1)}' /proc/net/route
       interval: 1m
       timeout: 15s
