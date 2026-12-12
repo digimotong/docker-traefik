@@ -9,6 +9,7 @@ services:
     security_opt:
       - no-new-privileges:true
     restart: unless-stopped
+    stop_grace_period: 1m
     profiles: ["all", "dbs"]
     depends_on:
       gluetun-slskd:
@@ -21,7 +22,7 @@ services:
         - CMD-SHELL
         - |
           bash -c 'exec 3<>/dev/tcp/127.0.0.1/27017' &&
-          awk '$2=="00000000"{f=1} END{exit(f?0:1)}' /proc/net/route
+          bash -c 'exec 3<>/dev/tcp/127.0.0.1/8000' 2>/dev/null
       interval: 1m
       timeout: 15s
       retries: 5

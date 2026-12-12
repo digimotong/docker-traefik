@@ -17,10 +17,15 @@ services:
       TZ: $TZ
       MAM_ID: $MAM_ID
     healthcheck:
-      test: ["CMD-SHELL", "pgrep -f mamapi > /dev/null || exit 1"]
+      test:
+        - CMD-SHELL
+        - |
+          pgrep -f mamapi >/dev/null &&
+          awk '$2=="00000000"{f=1} END{exit(f?0:1)}' /proc/net/route
       interval: 1m
-      timeout: 10s
-      retries: 3
+      timeout: 15s
+      retries: 5
+      start_period: 5m
     labels:
       # # Enable WUD
       # - "wud.watch=true"

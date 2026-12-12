@@ -35,11 +35,12 @@ services:
       PORT_FORWARD_ONLY: on
       HEALTH_TARGET_ADDRESSES: 1.1.1.1:443,8.8.8.8:443
       WIREGUARD_PERSISTENT_KEEPALIVE_INTERVAL: 25s
+      HEALTH_RESTART_VPN: off # deliberate: restart loop re-flooded the tunnel; deunhealth recovers real outages
     healthcheck:
       test: ["CMD-SHELL", "/gluetun-entrypoint healthcheck && [ -s /gluetun/forwarded_port ]"]
       interval: 1m
       timeout: 10s
-      retries: 10
+      retries: 5
       start_period: 15m
     labels:
       - "traefik.enable=true"
