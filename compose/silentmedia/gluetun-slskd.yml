@@ -13,7 +13,6 @@ services:
       - /dev/net/tun
     restart: unless-stopped
     stop_grace_period: 1m
-    profiles: ["all", "apps", "downloads", "vpn"]
     # ports:
       # - "5030:5030" # Deemix
       # - "5030:5030" # slskd

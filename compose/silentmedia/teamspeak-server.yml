@@ -8,7 +8,6 @@ services:
     security_opt:
       - no-new-privileges:true
     restart: unless-stopped
-    profiles: ["all", "apps"]
     # ports:
     #   - "9987:9987/udp"   # Default voice port
     #   - "30033:30033/tcp" # File transfer port

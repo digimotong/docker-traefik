@@ -9,7 +9,6 @@ services:
     security_opt:
       - no-new-privileges:true
     restart: unless-stopped
-    profiles: ["all", "core"]
     # ports:
     #   - "9091:9091"
     volumes:

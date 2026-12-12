@@ -8,7 +8,6 @@ services:
     security_opt:
       - no-new-privileges:true
     restart: unless-stopped
-    profiles: ["core", "all", "dns"]
     ports:
       - 8000:8000/tcp
     volumes:

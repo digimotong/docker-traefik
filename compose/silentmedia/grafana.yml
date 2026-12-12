@@ -8,7 +8,6 @@ services:
     security_opt:
       - no-new-privileges:true
     restart: unless-stopped
-    profiles: ["all", "apps", "monitoring"]
     # ports:
       # - "3000:3000"
     user: $PUID:$PGID

@@ -7,7 +7,6 @@ services:
     security_opt:
       - no-new-privileges:true
     restart: unless-stopped
-    profiles: ["all", "apps", "downloads", "vpn"]
     depends_on:
       gluetun-qbittorrent:
         condition: service_started

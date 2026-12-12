@@ -10,7 +10,6 @@ services:
     security_opt:
       - no-new-privileges:true
     restart: unless-stopped
-    profiles: ["all", "core"]
     depends_on:
       - socket-proxy
     command: # CLI arguments
