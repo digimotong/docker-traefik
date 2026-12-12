@@ -41,7 +41,7 @@ services:
       test: ["CMD-SHELL", "/gluetun-entrypoint healthcheck && [ -s /gluetun/forwarded_port ]"]
       interval: 1m
       timeout: 10s
-      retries: 10
+      retries: 5
       start_period: 15m
     labels:
       - "traefik.enable=true"

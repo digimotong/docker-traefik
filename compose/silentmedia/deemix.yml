@@ -28,7 +28,7 @@ services:
         - CMD-SHELL
         - |
           wget -q -O /dev/null http://127.0.0.1:6595/ &&
-          awk '$2=="00000000"{f=1} END{exit(f?0:1)}' /proc/net/route
+          bash -c 'exec 3<>/dev/tcp/127.0.0.1/8000' 2>/dev/null
       interval: 1m
       timeout: 15s
       retries: 5
